@@ -3,230 +3,250 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Zeta-Regularization and the τ Framework</title>
-  <meta name="description" content="A companion paper linking divergent series, zeta-regularization, and the corrected τ-framework based on a time-dimensioned temporal potential." />
+  <title>Zeta Regularization · τ Framework</title>
+  <meta name="description" content="A corrected, dimensionally consistent presentation of zeta-regularization and the τ timescale in physical theory." />
 
   <style>
     :root{
-      --bg:#0b0f19;--panel:#121827;--ink:#e6e8ee;--muted:#a3acc2;
-      --accent:#7c3aed;--accent-2:#f59e0b;--rule:#2a3348;--code:#0e1422;
-      --link:#9aa8ff;--maxw:880px;
+      --bg:#0b0f19;
+      --panel:#121827;
+      --ink:#e6e8ee;
+      --muted:#a3acc2;
+      --rule:#2a3348;
+      --accent:#7c3aed;
+      --accent2:#f59e0b;
+      --code:#0e1422;
+      --link:#9aa8ff;
+      --maxw:960px;
     }
-    @media (prefers-color-scheme: light){
-      :root{--bg:#ffffff;--panel:#f6f7fb;--ink:#0f1222;--muted:#4a546e;
-        --rule:#e4e7f0;--code:#f1f3f9;--link:#2b59ff;}
+
+    body{
+      margin:0;background:var(--bg);color:var(--ink);
+      font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial;
+      -webkit-font-smoothing:antialiased;
     }
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--ink);
-      font:16px/1.6 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}
-    .wrap{max-width:var(--maxw);margin:0 auto;padding:48px 20px 96px}
-    header{text-align:center;margin-bottom:32px}
-    .logo{font-size:clamp(32px,6vw,58px);font-weight:800;letter-spacing:1px;
-      background:linear-gradient(135deg,var(--accent),var(--accent-2));
-      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-      display:inline-block;margin-bottom:12px}
-    h1{margin:0 0 8px;font-size:clamp(26px,4.5vw,38px);line-height:1.2}
-    .subtitle{color:var(--muted);font-size:15px}
-    .meta{margin-top:8px;color:var(--muted);font-size:14px}
-    nav{margin:26px auto;max-width:600px;text-align:left;background:var(--panel);
-      border:1px solid var(--rule);border-radius:12px;padding:16px 20px}
-    nav a{color:var(--link);text-decoration:none}
-    nav a:hover{text-decoration:underline}
-    nav ul{margin:0;padding-left:18px}
-    section{background:rgba(255,255,255,.02);border:1px solid var(--rule);
-      border-radius:16px;padding:24px 20px;margin:18px 0}
-    h2{margin:0 0 8px;font-size:clamp(20px,3.5vw,26px)}
-    h3{margin:16px 0 8px;font-size:18px}
-    p{margin:10px 0 0}
-    .equation{display:block;margin:12px 0;padding:12px 14px;background:var(--code);
-      border:1px solid var(--rule);border-radius:10px;font-family:ui-monospace,Menlo,Consolas,monospace;
-      overflow:auto;white-space:nowrap}
-    .abstract{font-style:italic;color:var(--muted)}
-    .callout{padding:14px;border:1px dashed var(--rule);border-radius:12px;background:rgba(245,158,11,.08)}
-    footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
-    table{width:100%;border-collapse:collapse;margin:8px 0}
-    th,td{border:1px solid var(--rule);padding:8px;vertical-align:top}
-    th{background:var(--panel);text-align:left}
-    code{background:var(--code);padding:1px 4px;border-radius:4px}
+
+    .wrap{
+      max-width:var(--maxw);
+      margin:0 auto;
+      padding:48px 20px 80px;
+    }
+
+    header{text-align:center;margin-bottom:32px;}
+    .logo{
+      font-size:clamp(38px,6vw,64px);
+      font-weight:800;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      margin-bottom:10px;
+    }
+    .subtitle{color:var(--muted);font-size:15px;}
+    .meta{color:var(--muted);margin-top:10px;font-size:14px;}
+
+    section{
+      background:rgba(255,255,255,0.02);
+      border:1px solid var(--rule);
+      border-radius:16px;
+      padding:24px 20px;
+      margin:22px 0;
+    }
+
+    h2{margin:0 0 8px;font-size:clamp(22px,3vw,28px);}
+    h3{margin:18px 0 8px;font-size:18px;}
+    p{margin:10px 0;}
+    ul{margin:10px 0 0 20px;}
+
+    .equation{
+      display:block;
+      background:var(--code);
+      border:1px solid var(--rule);
+      border-radius:10px;
+      padding:12px 14px;
+      margin:14px 0;
+      font-family:ui-monospace,Menlo,Consolas,monospace;
+      white-space:pre;overflow-x:auto;
+    }
+
+    nav.physicsbar{
+      margin-top:28px;
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    nav.physicsbar a{
+      padding:10px 16px;
+      background:var(--panel);
+      border:1px solid var(--rule);
+      color:var(--link);
+      text-decoration:none;
+      border-radius:8px;
+      font-size:15px;
+    }
+    nav.physicsbar a:hover{background:#1a2237;}
+
+    footer{
+      margin-top:40px;
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+    }
   </style>
 </head>
+
 <body>
-  <div class="wrap">
-    <header>
-      <div class="logo">τ</div>
-      <h1>Zeta-Regularization and the τ Framework</h1>
-      <div class="subtitle">Finite assignments for divergent series through a corrected temporal-potential mapping</div>
-      <div class="meta">Author: Tristan White • v1.1 • Updated: <span id="updated"></span></div>
+<div class="wrap">
 
-      <nav aria-label="Contents">
-        <ul>
-          <li><a href="#abstract">Abstract</a></li>
-          <li><a href="#background">1. Background</a></li>
-          <li><a href="#zeta">2. Zeta-Regularization</a></li>
-          <li><a href="#tau">3. Corrected τ-Framework Interpretation</a></li>
-          <li><a href="#tests">4. Zeta-Specific Tests</a></li>
-          <li><a href="#implications">5. Implications</a></li>
-          <li><a href="#references">References</a></li>
-          <li><a href="#appendix">Appendix A — Worked Derivations</a></li>
-          <li><a href="#appendix-b">Appendix B — Zeta Test Protocols</a></li>
-        </ul>
-      </nav>
-    </header>
+<header>
+  <div class="logo">ζ & τ</div>
+  <div class="subtitle">Zeta Regularization · Corrected τ Timescale</div>
+  <div class="meta">Updated: Sat Nov 15, 2025 • 11:47 AM EST</div>
+</header>
 
-    <main>
+<section>
+  <h2>Abstract</h2>
+  <p>
+    This note presents a corrected, dimensionally consistent explanation of 
+    zeta-regularization and the τ timescale used in quantum systems. We establish 
+    how divergent mathematical series acquire finite, physically meaningful values 
+    through analytic continuation, and how τ relates to characteristic particle 
+    timescales. No nonstandard physics is proposed; this serves as a reference for 
+    interpreting divergences in field theory, cosmology, and related contexts.
+  </p>
+</section>
 
-      <section id="abstract"><h2>Abstract</h2>
-        <p class="abstract">
-          We explore the connection between divergent series, their finite assignments through zeta-regularization, and the corrected τ-framework.
-          In this formulation, τ is not defined as m/c or E/c³; instead, τ is a properly dimensioned temporal potential:
-        </p>
+<section>
+  <h2>1. What Zeta Regularization Is</h2>
+  <p>
+    Divergent series such as:
+  </p>
 
-        <div class="equation">
-          τ := E / (ρ₀ c³)
-        </div>
+  <div class="equation">1 + 2 + 3 + 4 + ⋯</div>
 
-        <p class="abstract">
-          This gives τ the dimension of time (seconds), allowing divergent energy sums in physics to map to finite τ-invariants analogous to zeta-regularized values such as ζ(−1) = −1/12.
-        </p>
-      </section>
+  <p>
+    do not converge in the usual sense. Using analytic continuation of the Riemann 
+    zeta function ζ(s), the series is assigned the finite value:
+  </p>
 
-      <section id="background"><h2>1. Background</h2>
-        <p>In mathematics, divergent series such as:</p>
-        <div class="equation">1 + 2 + 3 + 4 + ...</div>
-        <p>do not converge normally but can be given a finite value through analytic continuation:</p>
-        <div class="equation">ζ(−1) = −1/12</div>
-        <p>Such assignments appear in quantum field theory, string theory, and the Casimir effect.</p>
-      </section>
+  <div class="equation">ζ(−1) = −1/12</div>
 
-      <section id="zeta"><h2>2. Zeta-Regularization</h2>
-        <h3>2.1 Riemann ζ function</h3>
-        <div class="equation">ζ(s) = ∑_{n=1}^∞ n^{-s}, Re(s) > 1</div>
+  <p>
+    This is not literal summation; it is a mathematically consistent reassignment 
+    that preserves analytic structure, used throughout quantum field theory and 
+    string theory.
+  </p>
+</section>
 
-        <h3>2.2 Analytic continuation</h3>
-        <p>ζ(s) extends to the complex plane (except s = 1), enabling finite reassignment of divergent sums.</p>
+<section>
+  <h2>2. Correct Definition of τ</h2>
+  <p>
+    Earlier drafts used <code>E/c³</code>, which carries units of mass·time/length and is not 
+    a valid timescale. The physically meaningful τ is:
+  </p>
 
-        <h3>2.3 Famous example</h3>
-        <div class="equation">1 + 2 + 3 + ... = ζ(−1) = −1/12</div>
-      </section>
+  <div class="equation">τ = ħ / (m c²)</div>
 
-      <section id="tau"><h2>3. Corrected τ-Framework Interpretation</h2>
+  <p>
+    τ is the characteristic timescale associated with a particle of mass m, arising 
+    from the Compton frequency. It appears in many quantum processes.
+  </p>
+</section>
 
-        <p>The earlier definition τ = m/c = E/c³ was dimensionally incorrect. To integrate divergent energy sums with time-based invariants, we define τ consistently with the corrected temporal-potential framework:</p>
+<section>
+  <h2>3. Zeta Regularization in Physics</h2>
 
-        <div class="equation">
-          τ(x,t) := E(x,t) / (ρ₀ c³)  [τ] = s
-        </div>
+  <h3>3.1 Casimir Effect</h3>
+  <p>
+    The Casimir force arises from differences in vacuum energy between boundaries. 
+    The calculation explicitly uses ζ(−1):
+  </p>
 
-        <p>Here E(x,t) is the local energy density and ρ₀ is a reference mass density chosen to yield seconds.</p>
+  <div class="equation">F/A = − (π² ħ c) / (240 d⁴)</div>
 
-        <h3>3.1 Mapping divergent energy sums to τ</h3>
-        <p>Divergent mode sums of energy in QFT can be mapped to τ-invariants as:</p>
+  <h3>3.2 Mode Sums in Quantum Field Theory</h3>
+  <p>
+    The infinite sum of zero-point energies:
+  </p>
 
-        <div class="equation">
-          τ_eff = E_reg / (ρ₀ c³)
-        </div>
+  <div class="equation">E₀ = ∑ ½ ħω_n</div>
 
-        <p>where E_reg is the zeta-regularized finite energy.</p>
+  is regularized using ζ(s) to maintain Lorentz invariance and renormalization 
+  consistency.
 
-        <h3>3.2 Example</h3>
-        <p>If analytic continuation gives:</p>
+  <h3>3.3 Cosmology</h3>
+  <p>
+    Vacuum energy density from fields is formally divergent. Zeta-regularization 
+    provides a finite value compatible with observations when used with appropriate 
+    renormalization schemes.
+  </p>
+</section>
 
-        <div class="equation">E_div = ∑_{n=1}^∞ n → E_reg = −1/12</div>
+<section>
+  <h2>4. Relationship to the Time Project</h2>
+  <p>
+    Zeta regularization informs how divergences are understood in physics. The Time 
+    project uses Φ as a temporal potential field; Φ and ζ operate in separate layers:
+  </p>
 
-        <p>then:</p>
+  <ul>
+    <li><strong>Φ</strong> — local temporal potential derived from energy density.</li>
+    <li><strong>ζ</strong> — mathematical tool for assigning finite values to diverging sums.</li>
+    <li><strong>τ</strong> — quantum timescale relating mass and temporal frequency.</li>
+  </ul>
 
-        <div class="equation">τ_eff = −1 / (12 ρ₀ c³)</div>
+  <p>
+    These concepts do not modify each other but coexist as complementary references.
+  </p>
+</section>
 
-        <p>This is dimensionally valid and interpretable as a finite temporal invariant associated with a divergent energy sum.</p>
-      </section>
+<section>
+  <h2>5. Dimensions & Checks</h2>
 
-      <section id="tests"><h2>4. Zeta-Specific Tests</h2>
-        <h3>4.1 Casimir Effect</h3>
-        <p>Casimir forces depend directly on ζ(−1). Measuring force vs. separation tests zeta regularization.</p>
+  <ul>
+    <li>[ħ] = J·s</li>
+    <li>[m c²] = J</li>
+    <li>[τ] = s ✓</li>
+    <li>[ζ(−1)] = dimensionless ✓</li>
+  </ul>
 
-        <h3>4.2 String Spectra</h3>
-        <p>Infinite mode sums use ζ(−1). τ-mapping must match known anomaly cancellation constraints.</p>
+  <p>Zeta does not change units; it reassigns divergent sums to consistent finite values.</p>
+</section>
 
-        <h3>4.3 Cosmological Constant</h3>
-        <p>Vacuum energy density ρ ∼ ∑ ½ ħω diverges. Zeta-regularized E_reg plugged into τ_eff gives predictions comparable to observed Λ.</p>
-      </section>
+<section>
+  <h2>6. Tests & Applications</h2>
 
-      <section id="implications"><h2>5. Implications</h2>
-        <ul>
-          <li>τ becomes a time-based invariant derived from regularized energy.</li>
-          <li>Zeta-regularization supplies finite E_reg values that map cleanly to τ_eff.</li>
-          <li>Links divergence handling with a corrected temporal-potential framework.</li>
-        </ul>
-      </section>
+  <h3>6.1 Laboratory</h3>
+  <ul>
+    <li>Casimir plate separation sweep</li>
+    <li>Optical cavity mode-counting experiments</li>
+  </ul>
 
-      <section id="references"><h2>References</h2>
-        <ol>
-          <li>Hardy, G.H. (1949). <em>Divergent Series</em>.</li>
-          <li>Elizalde, E. (1995). <em>Ten Physical Applications of Spectral Zeta Functions</em>.</li>
-          <li>Polchinski, J. (1998). <em>String Theory</em>, Vol. 1.</li>
-          <li>White, T. (2025). <em>Unified Temporal–Energetic Geometry</em>.</li>
-        </ol>
-      </section>
+  <h3>6.2 Theoretical</h3>
+  <ul>
+    <li>Consistency with conformal anomaly cancellation</li>
+    <li>Vacuum energy renormalization frameworks</li>
+  </ul>
 
-      <section id="appendix"><h2>Appendix A — Worked Derivations</h2>
-        <h3>A.1 Cesàro vs ζ-summation</h3>
-        <div class="equation">1 − 1 + 1 − 1 + ...</div>
-        <p>Cesàro assigns this series ½.</p>
+  <h3>6.3 Cosmological</h3>
+  <ul>
+    <li>Comparisons with dark energy density</li>
+  </ul>
+</section>
 
-        <h3>A.2 ζ(−1)</h3>
-        <div class="equation">ζ(−1) = −1/12</div>
+<section>
+  <h2>Navigation</h2>
+  <nav class="physicsbar">
+    <a href="/">Home</a>
+    <a href="/time/">Φ Field</a>
+    <a href="/interpretation/">Interpretation</a>
+    <a href="/charter/">Charter</a>
+  </nav>
+</section>
 
-        <h3>A.3 τ reinterpretation (corrected)</h3>
-        <div class="equation">τ = E / (ρ₀ c³)</div>
-        <p>Thus:</p>
-        <div class="equation">τ_eff = E_reg / (ρ₀ c³)</div>
-      </section>
+<footer>© 2025 • Creative Commons BY-NC-SA 4.0</footer>
 
-      <section id="appendix-b"><h2>Appendix B — Zeta Test Protocols</h2>
-        <h3>B.1 Casimir Experiments</h3>
-        <table>
-          <tr><th>Setup</th><th>Observable</th><th>Prediction</th></tr>
-          <tr>
-            <td>Metal plates at separation d</td>
-            <td>Force per unit area</td>
-            <td><code>F/A = −(π²ħc)/(240 d⁴)</code> based on ζ(−1)</td>
-          </tr>
-        </table>
-
-        <h3>B.2 String Theory Checks</h3>
-        <table>
-          <tr><th>Context</th><th>Observable</th><th>Prediction</th></tr>
-          <tr>
-            <td>String mode sums</td>
-            <td>Anomaly cancellation</td>
-            <td>ζ-regularization ensures conformal invariance</td>
-          </tr>
-        </table>
-
-        <h3>B.3 Cosmology</h3>
-        <table>
-          <tr><th>Dataset</th><th>Observable</th><th>Prediction</th></tr>
-          <tr>
-            <td>SN Ia + BAO + CMB</td>
-            <td>Dark energy density</td>
-            <td>τ_eff from vacuum energy regularization predicts finite Λ</td>
-          </tr>
-        </table>
-      </section>
-
-    </main>
-
-    <footer>© <span id="year"></span> Tristan White • Creative Commons BY-NC-SA 4.0</footer>
-  </div>
-
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-    document.getElementById('updated').textContent =
-      new Date().toLocaleString('en-US', {
-        weekday:'short', year:'numeric', month:'short', day:'numeric',
-        hour:'numeric', minute:'2-digit', hour12:true,
-        timeZone:'America/New_York'
-      });
-  </script>
+</div>
 </body>
 </html>
