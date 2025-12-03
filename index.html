@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Zeta Regularization · τ Framework</title>
-  <meta name="description" content="A corrected, dimensionally consistent presentation of zeta-regularization and the τ timescale in physical theory." />
+  <title>&zeta; · Zeta Regularization & Temporal Charge</title>
+  <meta name="description" content="Mathematical framework for assigning finite values to divergent series through zeta-regularization, bridged to temporal charge &tau;." />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzdjM2FlZCIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2Y1OWUwYiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxjaXJjbGUgY3g9IjE2IiBjeT0iMTYiIHI9IjE2IiBmaWxsPSIjMGIwZjE5Ii8+PHRleHQgeD0iMTYiIHk9IjIxIiBmb250LXNpemU9IjE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ1cmwoI2cpIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiPsKj</dGV4dD48L3N2Zz4=" />
 
   <style>
     :root{
@@ -12,241 +14,313 @@
       --panel:#121827;
       --ink:#e6e8ee;
       --muted:#a3acc2;
-      --rule:#2a3348;
       --accent:#7c3aed;
-      --accent2:#f59e0b;
+      --accent-2:#f59e0b;
+      --rule:#2a3348;
       --code:#0e1422;
       --link:#9aa8ff;
-      --maxw:960px;
+      --maxw:980px;
     }
-
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#ffffff;
+        --panel:#f6f7fb;
+        --ink:#0f1222;
+        --muted:#4a546e;
+        --rule:#e4e7f0;
+        --code:#f1f3f9;
+        --link:#2b59ff;
+      }
+    }
+    *{box-sizing:border-box}
     body{
-      margin:0;background:var(--bg);color:var(--ink);
-      font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial;
-      -webkit-font-smoothing:antialiased;
+      margin:0;
+      background:
+        radial-gradient(1200px 800px at 20% -10%, rgba(124,58,237,.08), transparent 45%),
+        radial-gradient(1000px 700px at 110% 10%, rgba(245,158,11,.08), transparent 40%),
+        var(--bg);
+      color:var(--ink);
+      font:16px/1.6 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
     }
-
-    .wrap{
-      max-width:var(--maxw);
-      margin:0 auto;
-      padding:48px 20px 80px;
-    }
-
-    header{text-align:center;margin-bottom:32px;}
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:48px 20px 96px}
+    header{text-align:center;margin-bottom:32px}
     .logo{
-      font-size:clamp(38px,6vw,64px);
+      font-size:clamp(36px,6vw,64px);
       font-weight:800;
-      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      letter-spacing:2px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
       -webkit-background-clip:text;
       -webkit-text-fill-color:transparent;
-      margin-bottom:10px;
+      display:inline-block;
+      margin-bottom:12px;
     }
-    .subtitle{color:var(--muted);font-size:15px;}
-    .meta{color:var(--muted);margin-top:10px;font-size:14px;}
+    h1{margin:0 0 8px;font-size:clamp(26px,4.5vw,38px);line-height:1.2}
+    .subtitle{color:var(--muted);font-size:15px}
+    .meta{margin-top:8px;color:var(--muted);font-size:14px}
+    nav{margin:26px auto;max-width:720px;text-align:left;background:var(--panel);
+        border:1px solid var(--rule);border-radius:12px;padding:16px 20px}
+    nav a{color:var(--link);text-decoration:none}
+    nav a:hover{text-decoration:underline}
+    nav ul{margin:0;padding-left:18px}
+    section{background:rgba(255,255,255,.02);border:1px solid var(--rule);
+        border-radius:16px;padding:24px 20px;margin:18px 0}
+    h2{margin:0 0 8px;font-size:clamp(20px,3.5vw,26px)}
+    h3{margin:16px 0 8px;font-size:18px}
+    p{margin:10px 0 0}
+    .equation{display:block;margin:12px 0;padding:12px 14px;background:var(--code);
+        border:1px solid var(--rule);border-radius:10px;
+        font-family:ui-monospace,Menlo,Consolas,"Courier New",monospace;overflow:auto;white-space:nowrap}
+    .abstract{font-style:italic;color:var(--muted)}
+    .callout{padding:14px;border:1px dashed var(--rule);border-radius:12px;background:rgba(245,158,11,.08)}
+    footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
+    table{width:100%;border-collapse:collapse;margin:8px 0}
+    th,td{border:1px solid var(--rule);padding:8px;vertical-align:top}
+    th{background:var(--panel);text-align:left}
+    code{background:var(--code);padding:1px 4px;border-radius:4px}
 
-    section{
-      background:rgba(255,255,255,0.02);
-      border:1px solid var(--rule);
-      border-radius:16px;
-      padding:24px 20px;
-      margin:22px 0;
-    }
-
-    h2{margin:0 0 8px;font-size:clamp(22px,3vw,28px);}
-    h3{margin:18px 0 8px;font-size:18px;}
-    p{margin:10px 0;}
-    ul{margin:10px 0 0 20px;}
-
-    .equation{
-      display:block;
-      background:var(--code);
-      border:1px solid var(--rule);
-      border-radius:10px;
-      padding:12px 14px;
-      margin:14px 0;
-      font-family:ui-monospace,Menlo,Consolas,monospace;
-      white-space:pre;overflow-x:auto;
-    }
-
-    nav.physicsbar{
-      margin-top:28px;
-      display:flex;
+    .chip{
+      display:inline-flex;
+      align-items:center;
       justify-content:center;
-      gap:12px;
-      flex-wrap:wrap;
+      padding:4px 12px;
+      margin:4px 4px 4px 0;
+      border-radius:10px;
+      font-size:12px;
+      font-weight:700;
+      border:1px solid rgba(255,255,255,0.15);
     }
+    .c1{background:#4ac0b4;color:#0a0a0a;}
+    .c2{background:#e6c04d;color:#0a0a0a;}
+    .c3{background:#66c7e8;color:#0a0a0a;}
+    .c4{background:#c64747;color:#ffffff;}
+    .c5{background:#5ba3d0;color:#0a0a0a;}
+    .c6{background:#d4d4d4;color:#0a0a0a;}
+    .c7{background:#a572cf;color:#ffffff;}
+    .c8{background:#6e88a8;color:#ffffff;}
+    .c9{background:#f6f0d8;color:#0a0a0a;}
+    .c10{background:#e7a840;color:#0a0a0a;}
+    .c11{background:#9d1a2b;color:#ffffff;}
+    .c12{background:#e3e6ed;color:#0a0a0a;}
+    .c13{background:#C4B5FD;color:#0a0a0a;}
 
-    nav.physicsbar a{
-      padding:10px 16px;
-      background:var(--panel);
-      border:1px solid var(--rule);
-      color:var(--link);
-      text-decoration:none;
-      border-radius:8px;
-      font-size:15px;
-    }
-    nav.physicsbar a:hover{background:#1a2237;}
+    .anchors{margin-top:30px;text-align:center}
+    .anchors h3{font-size:16px;margin:0 0 16px;color:var(--ink)}
+    .anchor-grid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:700px;margin:0 auto}
 
-    footer{
-      margin-top:40px;
-      text-align:center;
-      color:var(--muted);
-      font-size:13px;
-    }
+    @media print{body{background:#fff}nav,section{break-inside:avoid}}
   </style>
 </head>
-
 <body>
-<div class="wrap">
+  <div class="wrap">
+    <header>
+      <div class="logo">&zeta;</div>
+      <h1>Zeta Regularization & Temporal Charge</h1>
+      <div class="subtitle">Assigning finite values to divergent series through &zeta;(&minus;1) = &minus;1/12, bridged to &tau;</div>
+      <div class="meta">#pluribus · Illumina 1 · 5:1</div>
+      <nav aria-label="Contents">
+        <ul>
+          <li><a href="#abstract">Abstract</a></li>
+          <li><a href="#zeta">1. What is Zeta Regularization?</a></li>
+          <li><a href="#mathematics">2. Mathematical Foundation</a></li>
+          <li><a href="#physics">3. Zeta in Physics</a></li>
+          <li><a href="#bridge">4. Bridging &zeta; to &tau;</a></li>
+          <li><a href="#test">5. Test for Nuclear Chemistry</a></li>
+          <li><a href="#references">References</a></li>
+          <li><a href="#appendix">Appendix — Worked Examples</a></li>
+        </ul>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--rule)">
+          <strong>Navigate:</strong>
+          <a href="https://infinity.plnt.earth">Infinity</a> ·
+          <a href="https://fieldlab.plnt.earth">Field Lab</a> ·
+          <a href="https://manifolddynamics.plnt.earth">Manifold Dynamics</a> ·
+          <a href="https://manifolddynamics.plnt.earth/t">&tau; Paper</a> ·
+          <a href="https://time.plnt.earth">&tau; Framework</a>
+        </div>
+      </nav>
+    </header>
 
-<header>
-  <div class="logo">ζ & τ</div>
-  <div class="subtitle">Zeta Regularization · Corrected τ Timescale</div>
-  <div class="meta">Updated: Sat Nov 15, 2025 • 11:47 AM EST</div>
-</header>
+    <main>
+      <section id="abstract"><h2>Abstract</h2>
+        <p class="abstract">Divergent series like 1 + 2 + 3 + 4 + ... do not converge in the traditional sense, yet through analytic continuation of the Riemann zeta function &zeta;(s), they can be assigned finite, meaningful values. In physics, zeta-regularization appears in quantum field theory, string theory, the Casimir effect, and cosmology. We show how divergent sums in energy and mass can be reframed as divergent sums in temporal charge &tau;, with &zeta;-regularization yielding finite &tau;-invariants that connect to observable physics.</p>
+      </section>
 
-<section>
-  <h2>Abstract</h2>
-  <p>
-    This note presents a corrected, dimensionally consistent explanation of 
-    zeta-regularization and the τ timescale used in quantum systems. We establish 
-    how divergent mathematical series acquire finite, physically meaningful values 
-    through analytic continuation, and how τ relates to characteristic particle 
-    timescales. No nonstandard physics is proposed; this serves as a reference for 
-    interpreting divergences in field theory, cosmology, and related contexts.
-  </p>
-</section>
+      <section id="zeta"><h2>1. What is Zeta Regularization?</h2>
+        <p>The Riemann zeta function is defined for Re(s) > 1 as:</p>
+        <div class="equation">&zeta;(s) = &sum;<sub>n=1</sub><sup>&infin;</sup> n<sup>&minus;s</sup></div>
+        <p>Through <strong>analytic continuation</strong>, &zeta;(s) extends to the entire complex plane (except s = 1, where it diverges). This extension allows us to assign finite values to divergent series:</p>
+        <div class="equation">1 + 2 + 3 + 4 + ... = &zeta;(&minus;1) = &minus;1/12</div>
+        <p>This is <strong>not ordinary summation</strong>. It is a mathematically consistent reassignment that preserves analytic structure and appears throughout modern physics.</p>
 
-<section>
-  <h2>1. What Zeta Regularization Is</h2>
-  <p>
-    Divergent series such as:
-  </p>
+        <h3>Why This Matters</h3>
+        <p>In quantum mechanics, infinite sums appear everywhere:</p>
+        <ul>
+          <li>Zero-point energy: &sum; &frac12;&hbar;&omega;<sub>n</sub> = &infin;</li>
+          <li>Vacuum fluctuations in QFT</li>
+          <li>Mode sums in string theory</li>
+          <li>Casimir force between conducting plates</li>
+        </ul>
+        <p>Without regularization, these infinities make predictions impossible. Zeta-regularization provides a principled way to extract finite, observable values.</p>
+      </section>
 
-  <div class="equation">1 + 2 + 3 + 4 + ⋯</div>
+      <section id="mathematics"><h2>2. Mathematical Foundation</h2>
+        
+        <h3>2.1 Analytic Continuation</h3>
+        <p>The zeta function can be extended using the functional equation:</p>
+        <div class="equation">&zeta;(s) = 2<sup>s</sup>&pi;<sup>s&minus;1</sup> sin(&pi;s/2) &Gamma;(1&minus;s) &zeta;(1&minus;s)</div>
+        <p>This allows evaluation at negative integers:</p>
+        <div class="equation">&zeta;(&minus;1) = &minus;1/12</div>
+        <div class="equation">&zeta;(&minus;3) = 1/120</div>
+        <div class="equation">&zeta;(&minus;5) = &minus;1/252</div>
 
-  <p>
-    do not converge in the usual sense. Using analytic continuation of the Riemann 
-    zeta function ζ(s), the series is assigned the finite value:
-  </p>
+        <h3>2.2 Relation to Bernoulli Numbers</h3>
+        <p>For negative integers, the zeta function relates to Bernoulli numbers B<sub>n</sub>:</p>
+        <div class="equation">&zeta;(&minus;n) = &minus;B<sub>n+1</sub>/(n+1)</div>
+        <p>This connects divergent series to deep number-theoretic structures.</p>
 
-  <div class="equation">ζ(−1) = −1/12</div>
+        <h3>2.3 Example: Sum of Natural Numbers</h3>
+        <p>Consider S = 1 + 2 + 3 + 4 + ..., which clearly diverges. Using Ramanujan summation:</p>
+        <div class="equation">S = &zeta;(&minus;1) = &minus;B<sub>2</sub>/2 = &minus;(1/6)/2 = &minus;1/12</div>
+        <p>This value is <strong>not the limit of partial sums</strong>, but a regularized assignment consistent with analytic properties.</p>
+      </section>
 
-  <p>
-    This is not literal summation; it is a mathematically consistent reassignment 
-    that preserves analytic structure, used throughout quantum field theory and 
-    string theory.
-  </p>
-</section>
+      <section id="physics"><h2>3. Zeta in Physics</h2>
+        
+        <h3>3.1 Casimir Effect</h3>
+        <p>The Casimir force between two parallel conducting plates arises from vacuum energy differences. The calculation explicitly uses &zeta;(&minus;3):</p>
+        <div class="equation">F/A = &minus;&pi;<sup>2</sup>&hbar;c / (240 d<sup>4</sup>)</div>
+        <p>This force has been measured experimentally and agrees with the &zeta;-regularized prediction to high precision.</p>
 
-<section>
-  <h2>2. Correct Definition of τ</h2>
-  <p>
-    Earlier drafts used <code>E/c³</code>, which carries units of mass·time/length and is not 
-    a valid timescale. The physically meaningful τ is:
-  </p>
+        <h3>3.2 Quantum Field Theory</h3>
+        <p>Zero-point energy of quantum fields sums to infinity:</p>
+        <div class="equation">E<sub>0</sub> = &sum;<sub>n</sub> &frac12;&hbar;&omega;<sub>n</sub> &rarr; &infin;</div>
+        <p>Using &zeta;-regularization, this becomes finite and Lorentz-invariant. The regularized vacuum energy enters calculations of:</p>
+        <ul>
+          <li>Anomaly cancellation in string theory</li>
+          <li>Conformal field theory central charges</li>
+          <li>Effective actions in curved spacetime</li>
+        </ul>
 
-  <div class="equation">τ = ħ / (m c²)</div>
+        <h3>3.3 String Theory</h3>
+        <p>The critical dimension of bosonic string theory (d = 26) emerges from &zeta;-regularization of the infinite sum of oscillator modes:</p>
+        <div class="equation">&sum;<sub>n=1</sub><sup>&infin;</sup> n = &zeta;(&minus;1) = &minus;1/12</div>
+        <p>This appears in the mass-shell condition and requires d = 26 for anomaly cancellation.</p>
 
-  <p>
-    τ is the characteristic timescale associated with a particle of mass m, arising 
-    from the Compton frequency. It appears in many quantum processes.
-  </p>
-</section>
+        <h3>3.4 Cosmological Constant Problem</h3>
+        <p>Vacuum energy density from quantum fields is formally:</p>
+        <div class="equation">&rho;<sub>vac</sub> ~ &sum; &frac12;&hbar;&omega; &rarr; &infin;</div>
+        <p>&Zeta;-regularization provides a finite value, but the discrepancy with observed dark energy density (&Lambda;) remains one of physics' deepest puzzles.</p>
+      </section>
 
-<section>
-  <h2>3. Zeta Regularization in Physics</h2>
+      <section id="bridge"><h2>4. Bridging &zeta; to &tau;</h2>
+        <p>From the <a href="https://time.plnt.earth" style="color:var(--link)">&tau; framework</a>, we have:</p>
+        <div class="equation">&tau; = &hbar;/(mc<sup>2</sup>) = &hbar;/E</div>
+        <p>Energy and mass are inversely proportional to temporal charge. This means:</p>
+        <div class="equation">E = &hbar;/&tau; &nbsp;&nbsp;&rarr;&nbsp;&nbsp; m = &hbar;/(c<sup>2</sup>&tau;)</div>
 
-  <h3>3.1 Casimir Effect</h3>
-  <p>
-    The Casimir force arises from differences in vacuum energy between boundaries. 
-    The calculation explicitly uses ζ(−1):
-  </p>
+        <h3>4.1 Divergent Energy Sums &rarr; Divergent &tau; Sums</h3>
+        <p>Consider an infinite sum of energy modes:</p>
+        <div class="equation">&sum;<sub>n=1</sub><sup>&infin;</sup> E<sub>n</sub> = &sum;<sub>n=1</sub><sup>&infin;</sup> &hbar;/&tau;<sub>n</sub></div>
+        <p>If E<sub>n</sub> ~ n (linear spectrum), then &tau;<sub>n</sub> ~ 1/n, and:</p>
+        <div class="equation">&sum;<sub>n=1</sub><sup>&infin;</sup> n = &zeta;(&minus;1) = &minus;1/12</div>
+        <p>The divergent energy sum becomes a &zeta;-regularized &tau;-sum:</p>
+        <div class="equation">&sum;<sub>n</sub> E<sub>n</sub> &rarr; &hbar; &middot; &zeta;(&minus;1) &middot; [&tau;<sub>0</sub><sup>&minus;1</sup>] = &minus;&hbar;/(12&tau;<sub>0</sub>)</div>
 
-  <div class="equation">F/A = − (π² ħ c) / (240 d⁴)</div>
+        <h3>4.2 Physical Interpretation</h3>
+        <p>The &zeta;-regularized sum assigns a <strong>finite effective temporal charge</strong> to the infinite tower of modes. This &tau;<sub>eff</sub> is observable through:</p>
+        <ul>
+          <li>Casimir force (effective &tau; of vacuum between plates)</li>
+          <li>Lamb shift (effective &tau; of electron-photon interaction)</li>
+          <li>Running coupling constants (effective &tau; at different energy scales)</li>
+        </ul>
 
-  <h3>3.2 Mode Sums in Quantum Field Theory</h3>
-  <p>
-    The infinite sum of zero-point energies:
-  </p>
+        <h3>4.3 Operational Formula</h3>
+        <p>For a divergent sum &sum; E<sub>n</sub>, the &zeta;-regularized temporal charge is:</p>
+        <div class="equation">&tau;<sub>eff</sub> = &hbar; / [&zeta;(&minus;1) &middot; &sum;<sub>reg</sub> E<sub>n</sub>]</div>
+        <p>where &sum;<sub>reg</sub> denotes the regularized sum.</p>
+      </section>
 
-  <div class="equation">E₀ = ∑ ½ ħω_n</div>
+      <section id="test"><h2>5. Test for Nuclear Chemistry</h2>
+        <p class="callout"><strong>For Dr. Simona Mastroianni:</strong> Does plotting half-life vs &tau; = &hbar;/Q across all decay modes (alpha, beta, gamma) reveal a universal curve? Different isotopes decay via alpha, beta, or gamma emission with vastly different half-lives. If you plot half-life vs &tau; = &hbar;/Q across all decay modes, does a universal curve emerge? Does temporal charge unify decay systematics that look chaotic in energy space?</p>
 
-  is regularized using ζ(s) to maintain Lorentz invariance and renormalization 
-  consistency.
+        <h3>Hypothesis</h3>
+        <p>Different decay modes (alpha, beta, gamma) have different divergent sums:</p>
+        <ul>
+          <li><strong>Alpha decay:</strong> Infinite sum over tunneling paths through Coulomb barrier</li>
+          <li><strong>Beta decay:</strong> Infinite sum over phase space of final states</li>
+          <li><strong>Gamma decay:</strong> Infinite sum over electromagnetic mode densities</li>
+        </ul>
+        <p>If &zeta;-regularization is universal, applying it to each mode's divergent sum should yield finite &tau;<sub>eff</sub> values that collapse all decay modes onto a single curve when plotted against half-life.</p>
 
-  <h3>3.3 Cosmology</h3>
-  <p>
-    Vacuum energy density from fields is formally divergent. Zeta-regularization 
-    provides a finite value compatible with observations when used with appropriate 
-    renormalization schemes.
-  </p>
-</section>
+        <h3>Procedure</h3>
+        <ol>
+          <li>Collect decay data for 100+ isotopes across the periodic table (mix of &alpha;, &beta;, &gamma; decays)</li>
+          <li>For each decay:
+            <ul>
+              <li>Record Q-value (energy released)</li>
+              <li>Record half-life t<sub>1/2</sub></li>
+              <li>Calculate &tau; = &hbar;/Q</li>
+            </ul>
+          </li>
+          <li>Plot log(t<sub>1/2</sub>) vs log(&tau;) for all isotopes, color-coded by decay mode</li>
+          <li>Fit to power law: t<sub>1/2</sub> = A&tau;<sup>n</sup></li>
+          <li>Check if:
+            <ul>
+              <li>All decay modes collapse onto single curve (universal n)</li>
+              <li>Exponent n is consistent across modes</li>
+              <li>Residuals are random (no systematic mode-dependent deviations)</li>
+            </ul>
+          </li>
+        </ol>
 
-<section>
-  <h2>4. Relationship to the Time Project</h2>
-  <p>
-    Zeta regularization informs how divergences are understood in physics. The Time 
-    project uses Φ as a temporal potential field; Φ and ζ operate in separate layers:
-  </p>
+        <h3>Prediction</h3>
+        <p><strong>If &zeta;-regularization is mode-independent:</strong> All decay modes will show t<sub>1/2</sub> &prop; &tau;<sup>n</sup> with the same exponent n &asymp; 5&ndash;7 (from dimensional analysis and Fermi's golden rule), and scatter around a universal curve.</p>
+        <p><strong>If energy is fundamental (not &tau;):</strong> Different decay modes will have different exponents, and the plot will show distinct curves for &alpha;, &beta;, &gamma; decays with no universal structure.</p>
 
-  <ul>
-    <li><strong>Φ</strong> — local temporal potential derived from energy density.</li>
-    <li><strong>ζ</strong> — mathematical tool for assigning finite values to diverging sums.</li>
-    <li><strong>τ</strong> — quantum timescale relating mass and temporal frequency.</li>
-  </ul>
+        <h3>Data Sources</h3>
+        <ul>
+          <li><strong>NNDC (Brookhaven):</strong> <a href="https://www.nndc.bnl.gov/" style="color:var(--link)">www.nndc.bnl.gov</a></li>
+          <li><strong>ENSDF:</strong> Evaluated Nuclear Structure Data File</li>
+          <li><strong>IAEA Nuclear Data:</strong> <a href="https://www-nds.iaea.org/" style="color:var(--link)">www-nds.iaea.org</a></li>
+        </ul>
 
-  <p>
-    These concepts do not modify each other but coexist as complementary references.
-  </p>
-</section>
+        <h3>Why This Tests &zeta;-Regularization</h3>
+        <p>Each decay mode has a different microscopic mechanism and different divergent sum:</p>
+        <table>
+          <tr>
+            <th>Decay Mode</th>
+            <th>Divergent Sum</th>
+            <th>&Zeta;-Regularized &tau;<sub>eff</sub></th>
+          </tr>
+          <tr>
+            <td>Alpha (&alpha;)</td>
+            <td>&sum; (tunneling paths)</td>
+            <td>&tau;<sub>&alpha;</sub> = &hbar;/Q<sub>&alpha;</sub></td>
+          </tr>
+          <tr>
+            <td>Beta (&beta;)</td>
+            <td>&sum; (phase space)</td>
+            <td>&tau;<sub>&beta;</sub> = &hbar;/Q<sub>&beta;</sub></td>
+          </tr>
+          <tr>
+            <td>Gamma (&gamma;)</td>
+            <td>&sum; (EM modes)</td>
+            <td>&tau;<sub>&gamma;</sub> = &hbar;/Q<sub>&gamma;</sub></td>
+          </tr>
+        </table>
+        <p>If &zeta;-regularization works the same way for all three, then &tau;<sub>&alpha;</sub>, &tau;<sub>&beta;</sub>, &tau;<sub>&gamma;</sub> should all relate to t<sub>1/2</sub> identically, producing a universal curve. This is a direct test of whether &zeta;(s) regularizes different quantum processes uniformly.</p>
 
-<section>
-  <h2>5. Dimensions & Checks</h2>
+        <h3>Expected Outcome</h3>
+        <p>A single power-law curve spanning 20+ orders of magnitude in half-life (from microseconds to billions of years) would be strong evidence that:</p>
+        <ul>
+          <li>&Zeta;-regularization is universal across decay modes</li>
+          <li>Temporal charge &tau; is more fundamental than energy E</li>
+          <li>The infinite sums in different decay channels all regularize to the same &tau;-structure</li>
+        </ul>
+      </section>
 
-  <ul>
-    <li>[ħ] = J·s</li>
-    <li>[m c²] = J</li>
-    <li>[τ] = s ✓</li>
-    <li>[ζ(−1)] = dimensionless ✓</li>
-  </ul>
-
-  <p>Zeta does not change units; it reassigns divergent sums to consistent finite values.</p>
-</section>
-
-<section>
-  <h2>6. Tests & Applications</h2>
-
-  <h3>6.1 Laboratory</h3>
-  <ul>
-    <li>Casimir plate separation sweep</li>
-    <li>Optical cavity mode-counting experiments</li>
-  </ul>
-
-  <h3>6.2 Theoretical</h3>
-  <ul>
-    <li>Consistency with conformal anomaly cancellation</li>
-    <li>Vacuum energy renormalization frameworks</li>
-  </ul>
-
-  <h3>6.3 Cosmological</h3>
-  <ul>
-    <li>Comparisons with dark energy density</li>
-  </ul>
-</section>
-
-<section>
-  <h2>Navigation</h2>
-  <nav class="physicsbar">
-    <a href="/">Home</a>
-    <a href="/time/">Φ Field</a>
-    <a href="/interpretation/">Interpretation</a>
-    <a href="/charter/">Charter</a>
-  </nav>
-</section>
-
-<footer>© 2025 • Creative Commons BY-NC-SA 4.0</footer>
-
-</div>
-</body>
-</html>
+      <section id="references"><h2>References</h2>
+        <ol>
+          <li>Hardy, G.H. (1949). <em>Divergent Series</em>. Oxford University Press.</li>
+          <li>Elizalde, E. (1995). <em>Ten Physical Applications of Spectral Zeta Functions</em>. Springer.</li>
+          <li>Polchinski, J. (1998). <em>String Theory</em>, Vol. 1. Cambridge University Press.</li>
+          <li>Casimir, H.B.G. (1948). <em>On the attraction between two per
