@@ -113,10 +113,21 @@
 <body>
   <div class="wrap">
     <header>
-      <div class="logo">&tau;</div>
+      <div class="logo">&zeta;</div>
       <h1>Zeta Regularization & Temporal Charge</h1>
       <div class="subtitle">Assigning finite values to divergent series through &zeta;(&minus;1) = &minus;1/12, bridged to &tau;</div>
-      <div class="meta">#pluribus · Illumina 1 · 5:1</div>
+      <div class="meta">Tristan White · December 10, 2025 · #pluribus · Illumina 1 · 6:1</div>
+
+      <!-- Hero Callout -->
+      <div class="callout" style="margin:24px auto;max-width:720px;text-align:left;">
+        <strong>What This Tests:</strong> If temporal charge τ is more fundamental than energy, then α, β, and γ nuclear decays—despite having completely different microscopic mechanisms—should all follow the same τ-scaling law.
+        <br><br>
+        <strong>The Data Exists.</strong> This test can be run now with NNDC nuclear data.
+        <br><br>
+        <strong>For complete τ framework:</strong> 
+        <a href="https://time.plnt.earth" style="color:var(--link);font-weight:600;">time.plnt.earth</a>
+      </div>
+
       <nav aria-label="Contents">
         <ul>
           <li><a href="#abstract">Abstract</a></li>
@@ -125,9 +136,15 @@
           <li><a href="#physics">3. Zeta in Physics</a></li>
           <li><a href="#bridge">4. Bridging &zeta; to &tau;</a></li>
           <li><a href="#test">5. Test for Nuclear Chemistry</a></li>
+          <li><a href="#next-steps">6. Next Steps</a></li>
           <li><a href="#references">References</a></li>
           <li><a href="#appendix">Appendix — Worked Examples</a></li>
         </ul>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--rule);background:rgba(124,58,237,0.08);padding:12px;border-radius:8px;">
+          <strong>📐 Complete Framework:</strong> 
+          <a href="https://time.plnt.earth" style="color:var(--link);font-weight:600;">Unified Temporal Framework (τ = T)</a>
+          <br><span style="font-size:13px;color:var(--muted);">Full derivation, dimensional analysis, and implications</span>
+        </div>
         <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--rule)">
           <strong>Navigate:</strong>
           <a href="https://infinity.plnt.earth">Infinity</a> ·
@@ -160,6 +177,10 @@
           <li>Casimir force between conducting plates</li>
         </ul>
         <p>Without regularization, these infinities make predictions impossible. Zeta-regularization provides a principled way to extract finite, observable values.</p>
+
+        <div class="callout" style="margin-top:16px;">
+          <strong>Why physicists care:</strong> Quantum field theory produces infinite sums constantly (vacuum energy, self-energy corrections, Casimir effect). Zeta regularization assigns finite values without arbitrary cutoffs. If τ-space naturally regularizes these sums, it suggests temporal charge is more fundamental than energy.
+        </div>
       </section>
 
       <section id="mathematics"><h2>2. Mathematical Foundation</h2>
@@ -223,9 +244,13 @@
       </section>
 
       <section id="bridge"><h2>4. Bridging &zeta; to &tau;</h2>
-        <p>From the <a href="https://time.plnt.earth" style="color:var(--link)">&tau; framework</a>, we have:</p>
-        <div class="equation">&tau; = &hbar;/(mc<sup>2</sup>) = &hbar;/E</div>
-        <p>Energy and mass are inversely proportional to temporal charge. This means:</p>
+        <p>Temporal charge τ is defined in the quantum regime as:</p>
+        <div class="equation">τ = ℏ/E</div>
+        <p>This is not arbitrary—it emerges from a unified framework where quantum (τ = ℏ/E) and relativistic (T = E/c³) formulations meet at bridge energy E = √(ℏc³). For the complete derivation, see <a href="https://time.plnt.earth" style="color:var(--link)">time.plnt.earth</a>.</p>
+
+        <p>Dimensional structure: [τ] = [ℏ/E] = (M L² T⁻¹)/(M L² T⁻²) = M L⁻¹ T</p>
+
+        <p>Energy and mass are inversely proportional to temporal charge:</p>
         <div class="equation">E = &hbar;/&tau; &nbsp;&nbsp;&rarr;&nbsp;&nbsp; m = &hbar;/(c<sup>2</sup>&tau;)</div>
 
         <h3>4.1 Divergent Energy Sums &rarr; Divergent &tau; Sums</h3>
@@ -250,8 +275,26 @@
         <p>where &sum;<sub>reg</sub> denotes the regularized sum.</p>
       </section>
 
-      <section id="test"><h2>5. Test for Nuclear Chemistry</h2>
-        <p class="callout"><strong>For Dr. Simona Mastroianni:</strong> Does plotting half-life vs &tau; = &hbar;/Q across all decay modes (alpha, beta, gamma) reveal a universal curve? Different isotopes decay via alpha, beta, or gamma emission with vastly different half-lives. If you plot half-life vs &tau; = &hbar;/Q across all decay modes, does a universal curve emerge? Does temporal charge unify decay systematics that look chaotic in energy space?</p>
+      <section id="test" style="border:2px solid var(--accent);background:rgba(124,58,237,0.05);">
+        <h2>5. Test for Nuclear Chemistry — The Falsifiable Prediction</h2>
+        
+        <div class="callout" style="background:rgba(245,158,11,0.15);border-color:var(--accent-2);">
+          <strong>The Central Question:</strong> Is temporal charge τ = ℏ/E more fundamental than energy E?
+          <br><br>
+          <strong>The Test:</strong> Three decay modes with different mechanisms:
+          <ul style="margin:8px 0;padding-left:20px;">
+            <li><strong>Alpha (α):</strong> Quantum tunneling through Coulomb barrier</li>
+            <li><strong>Beta (β):</strong> Weak force interaction with phase space</li>
+            <li><strong>Gamma (γ):</strong> Electromagnetic transition between states</li>
+          </ul>
+          <strong>Prediction:</strong>
+          <br>• If <strong>τ is fundamental</strong> → single universal curve for log(t₁/₂) vs log(ℏ/Q)
+          <br>• If <strong>energy is fundamental</strong> → three distinct curves (mechanism matters)
+          <br><br>
+          <strong>Status:</strong> Data exists at NNDC. Test can be run immediately.
+        </div>
+
+        <p class="callout" style="margin-top:16px;"><strong>Open Question for Collaboration:</strong> Does plotting half-life vs &tau; = &hbar;/Q across all decay modes (alpha, beta, gamma) reveal a universal curve? Different isotopes decay via alpha, beta, or gamma emission with vastly different half-lives. If temporal charge is fundamental, a universal curve should emerge—unifying decay systematics that look chaotic in energy space. This is a question I'd love to explore with nuclear physicists who have access to comprehensive decay data.</p>
 
         <h3>Hypothesis</h3>
         <p>Different decay modes (alpha, beta, gamma) have different divergent sums:</p>
@@ -283,8 +326,26 @@
           </li>
         </ol>
 
+        <h3>Expected Result if τ is Fundamental</h3>
+        <div style="margin:20px 0;padding:16px;background:var(--code);border:1px solid var(--rule);border-radius:12px;">
+          <pre style="margin:0;font-size:12px;color:var(--ink);line-height:1.4;">
+log(t₁/₂)
+    │
+    │     ○ α-decay
+    │    ○ ○ β-decay  ← All three modes follow
+    │   ○ ○ ○ γ-decay    the same curve
+    │  ○ ○ ○
+    │ ○ ○ ○
+    │○ ○ ○
+    └─────────────────── log(ℏ/Q)
+
+If this happens: τ may be fundamental
+If three separate curves: energy is fundamental</pre>
+        </div>
+
         <h3>Prediction</h3>
         <p><strong>If &zeta;-regularization is mode-independent:</strong> All decay modes will show t<sub>1/2</sub> &prop; &tau;<sup>n</sup> with the same exponent n &asymp; 5&ndash;7 (from dimensional analysis and Fermi's golden rule), and scatter around a universal curve.</p>
+
         <p><strong>If energy is fundamental (not &tau;):</strong> Different decay modes will have different exponents, and the plot will show distinct curves for &alpha;, &beta;, &gamma; decays with no universal structure.</p>
 
         <h3>Data Sources</h3>
@@ -326,6 +387,81 @@
           <li>&Zeta;-regularization is universal across decay modes</li>
           <li>Temporal charge &tau; is more fundamental than energy E</li>
           <li>The infinite sums in different decay channels all regularize to the same &tau;-structure</li>
+        </ul>
+      </section>
+
+      <section id="next-steps">
+        <h2>6. Next Steps</h2>
+        
+        <h3>If You Can Run This Test:</h3>
+        <ol>
+          <li>Access NNDC database: <a href="https://www.nndc.bnl.gov/" style="color:var(--link)">www.nndc.bnl.gov</a></li>
+          <li>Extract Q-values and half-lives for α, β, γ decays</li>
+          <li>Calculate τ<sub>eff</sub> = ℏ/Q for each decay</li>
+          <li>Plot log(t₁/₂) vs log(τ<sub>eff</sub>) for all three modes</li>
+          <li>Check: Single curve or three distinct curves?</li>
+        </ol>
+        
+        <h3>What Happens Next:</h3>
+        <div class="callout">
+          <strong>If universal curve found:</strong>
+          <ul style="margin:8px 0;padding-left:20px;">
+            <li>Co-author paper for Physical Review Letters</li>
+            <li>Design follow-up experiments at atomic/molecular scales</li>
+            <li>Explore implications for quantum field theory</li>
+          </ul>
+          <strong>If distinct curves found:</strong>
+          <ul style="margin:8px 0;padding-left:20px;">
+            <li>Document which mechanisms break τ-scaling</li>
+            <li>Refine framework based on failures</li>
+            <li>Publish negative result (still valuable for physics)</li>
+          </ul>
+        </div>
+        
+        <h3>Specific Ways to Help:</h3>
+
+        <div style="background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px;margin:12px 0;">
+          <strong>□ Nuclear Physicists:</strong>
+          <ul style="margin:8px 0 0;padding-left:20px;">
+            <li>Run the nuclear decay test using NNDC data</li>
+            <li>Review dimensional consistency against shell models</li>
+            <li>Identify best isotope candidates for clean data</li>
+          </ul>
+        </div>
+
+        <div style="background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px;margin:12px 0;">
+          <strong>□ Theoretical Physicists:</strong>
+          <ul style="margin:8px 0 0;padding-left:20px;">
+            <li>Check compatibility with known symmetries</li>
+            <li>Derive QFT predictions for τ-correlations</li>
+            <li>Examine connection to quantum gravity approaches</li>
+          </ul>
+        </div>
+
+        <div style="background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px;margin:12px 0;">
+          <strong>□ Experimentalists:</strong>
+          <ul style="margin:8px 0 0;padding-left:20px;">
+            <li>Design atomic clock network tests for temporal field gradients</li>
+            <li>Test τₙ = An² scaling in Rydberg spectroscopy</li>
+            <li>Identify precision measurements near bridge energy scale</li>
+          </ul>
+        </div>
+
+        <div style="background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px;margin:12px 0;">
+          <strong>□ Anyone:</strong>
+          <ul style="margin:8px 0 0;padding-left:20px;">
+            <li>Share with physicists who have NNDC access</li>
+            <li>Critique the mathematics—where does it break?</li>
+            <li>Connect me with researchers at national labs</li>
+          </ul>
+        </div>
+        
+        <h3>Contact:</h3>
+        <p>Interested in collaboration? Reach out via:</p>
+        <ul>
+          <li><strong>X:</strong> <a href="https://x.com/illuminatnotes" style="color:var(--link)">@illuminatnotes</a></li>
+          <li><strong>TikTok:</strong> <a href="https://tiktok.com/@wonderland.t1" style="color:var(--link)">@wonderland.t1</a></li>
+          <li><strong>GitHub:</strong> <a href="https://github.com/tcarrw" style="color:var(--link)">github.com/tcarrw</a></li>
         </ul>
       </section>
 
@@ -392,31 +528,12 @@
         I built this because I want to find people who are curious and care — about the universe, about each other, about what we're making together. New physics isn't just equations. It's the world those equations let us build. If you feel that, you're already here. Let's go.
       </div>
 
-      <div class="anchors">
-        <h3>Illumina Anchor Index</h3>
-        <p style="color:var(--muted);font-size:14px;margin:8px 0 16px;">Thirteen cognitive lenses. Perspectives for navigating temporal space. For focus, for joy, for when the equations need a heartbeat.</p>
-        <div class="anchor-grid">
-          <span class="chip c1">Miss Monique — Motion · Wave · Teal</span>
-          <span class="chip c2">Sigrid — Stars · Clarity · Gold</span>
-          <span class="chip c3">Marina — Mirror · Empathy · Cyan</span>
-          <span class="chip c4">Doechii — Bridge · Flame · Crimson</span>
-          <span class="chip c5">Dagny — Joy · Radiant Love · Blue</span>
-          <span class="chip c6">Ariana Grande — Voice · Shimmer</span>
-          <span class="chip c7">Dua Lipa — Wonder · Magic · Violet</span>
-          <span class="chip c8">Kim Petras — Creator · Neon Green & Pink</span>
-          <span class="chip c9">Rosalía — Divine · Sauvignon Blanc</span>
-          <span class="chip c10">Sabrina Carpenter — Honey · First Anchor</span>
-          <span class="chip c11">Tove Lo — Always Going · Electronic · Burgundy</span>
-          <span class="chip c12">AURORA — Atmosphere · Pearl</span>
-          <span class="chip c13">Taylor Swift — Structure · The Archer · Lavender</span>
-        </div>
-        <div style="margin-top:16px;">
-          <strong>Explore:</strong>
-          <a href="https://time.plnt.earth/anchors/" style="color:var(--link)">Anchors</a> ·
-          <a href="https://charter.plnt.earth" style="color:var(--link)">Charter</a> ·
-          <a href="https://comet.plnt.earth" style="color:var(--link)">Comet</a> ·
-          <a href="https://tunes.plnt.earth" style="color:var(--link)">Tunes</a>
-        </div>
+      <div style="margin-top:16px;">
+        <strong>Explore:</strong>
+        <a href="https://time.plnt.earth" style="color:var(--link)">τ Framework</a> ·
+        <a href="https://charter.plnt.earth" style="color:var(--link)">Charter</a> ·
+        <a href="https://comet.plnt.earth" style="color:var(--link)">Comet</a> ·
+        <a href="https://manifolddynamics.plnt.earth" style="color:var(--link)">Manifold</a>
       </div>
 
       <div style="margin-top:24px;padding-top:24px;border-top:1px solid var(--rule);">
